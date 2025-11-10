@@ -26,18 +26,19 @@ st.set_page_config(page_title="Random Lottery Generator", page_icon="🎲", layo
 st.title("🎲 Random Lottery Generator 🎲")
 
 if st.button("Draw Winners 🎯"):
-    namen_liste = []
+    name_list = []
     for name, anzahl in tickets.items():
-        namen_liste.extend([name] * anzahl)
+        name_list.extend([name] * anzahl)
 
-    gewinner1 = random.choice(namen_liste)
-    namen_liste = [name for name in namen_liste if name != gewinner1]
+    winner1 = random.choice(name_list)
+    name_list = [name for name in name_list if name != winner1]
 
-    gewinner2 = random.choice(namen_liste)
-    namen_liste = [name for name in namen_liste if name != gewinner2]
+    winner2 = random.choice(name_list)
+    name_list = [name for name in name_list if name != winner2]
 
-    gewinner3 = random.choice(namen_liste)
+    winner3 = random.choice(name_list)
 
-    st.success(f"🎉 **Winners:** 🎉\n\n1️⃣ {gewinner1}\n2️⃣ {gewinner2}\n3️⃣ {gewinner3}")
+    st.success(f"🎉 **Winners:** 🎉\n\n1️⃣ {winner1}\n2️⃣ {winner2}\n3️⃣ {winner3}")
 else:
+
     st.info("Press the button above to draw winners.")
